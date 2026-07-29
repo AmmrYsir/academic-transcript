@@ -1,15 +1,170 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <title>Solid App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+<html class="light" lang="en">
 
-    <script src="/src/index.tsx" type="module"></script>
-  </body>
+	<head>
+		<meta charset="utf-8" />
+		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+		<title>Official Academic Record - Mr. Jones</title>
+		<!-- Google Fonts -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&family=Archivo+Narrow:wght@400;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+			rel="stylesheet" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+			rel="stylesheet" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Source+Serif+4:wght@100..900&display=swap"
+			rel="stylesheet" />
+		<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+		<script id="tailwind-config">
+			tailwind.config = {
+				darkMode: "class",
+				theme: {
+					extend: {
+						"colors": {
+							"on-secondary": "#ffffff",
+							"on-error": "#ffffff",
+							"on-surface": "#131b2e",
+							"primary-container": "#1b365d",
+							"on-primary": "#ffffff",
+							"on-tertiary": "#ffffff",
+							"error": "#ba1a1a",
+							"tertiary-container": "#333638",
+							"surface-dim": "#d2d9f4",
+							"on-tertiary-fixed-variant": "#444749",
+							"tertiary-fixed-dim": "#c4c7c9",
+							"surface-container-high": "#e2e7ff",
+							"on-secondary-fixed-variant": "#38485d",
+							"secondary-fixed-dim": "#b7c8e1",
+							"surface-container-low": "#f2f3ff",
+							"inverse-primary": "#aec7f7",
+							"outline": "#74777f",
+							"surface-container": "#eaedff",
+							"on-secondary-container": "#54647a",
+							"on-primary-fixed": "#001b3d",
+							"surface-tint": "#465f88",
+							"secondary": "#505f76",
+							"inverse-on-surface": "#eef0ff",
+							"on-surface-variant": "#44474e",
+							"on-error-container": "#93000a",
+							"surface": "#faf8ff",
+							"surface-container-highest": "#dae2fd",
+							"on-tertiary-container": "#9c9fa1",
+							"primary-fixed-dim": "#aec7f7",
+							"surface-container-lowest": "#ffffff",
+							"outline-variant": "#c4c6cf",
+							"tertiary": "#1d2123",
+							"error-container": "#ffdad6",
+							"primary": "#002046",
+							"tertiary-fixed": "#e0e3e5",
+							"on-tertiary-fixed": "#191c1e",
+							"secondary-container": "#d0e1fb",
+							"secondary-fixed": "#d3e4fe",
+							"primary-fixed": "#d6e3ff",
+							"on-secondary-fixed": "#0b1c30",
+							"surface-variant": "#dae2fd",
+							"on-primary-fixed-variant": "#2e476f",
+							"on-primary-container": "#87a0cd",
+							"inverse-surface": "#283044",
+							"background": "#faf8ff",
+							"on-background": "#131b2e",
+							"surface-bright": "#faf8ff"
+						},
+						"borderRadius": {
+							"DEFAULT": "0.125rem",
+							"lg": "0.25rem",
+							"xl": "0.5rem",
+							"full": "0.75rem"
+						},
+						"spacing": {
+							"gutter": "24px",
+							"margin-mobile": "16px",
+							"stack-sm": "8px",
+							"stack-lg": "32px",
+							"stack-md": "16px",
+							"margin-page": "48px",
+							"unit": "4px"
+						},
+						"fontFamily": {
+							"data-cell": ["Archivo Narrow"],
+							"caption": ["Inter"],
+							"data-table-header": ["Inter"],
+							"body-md": ["Inter"],
+							"headline-xl": ["\"Source Serif 4\""],
+							"headline-lg": ["\"Source Serif 4\""],
+							"headline-lg-mobile": ["\"Source Serif 4\""],
+							"headline-md": ["\"Source Serif 4\""]
+						},
+						"fontSize": {
+							"data-cell": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+							"caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+							"data-table-header": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+							"body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+							"headline-xl": ["40px", { "lineHeight": "48px", "fontWeight": "700" }],
+							"headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+							"headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+							"headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+						}
+					},
+				},
+			}
+		</script>
+		<style>
+			.material-symbols-outlined {
+				font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+				display: inline-block;
+				line-height: 1;
+				text-transform: none;
+				letter-spacing: normal;
+				word-wrap: normal;
+				white-space: nowrap;
+				direction: ltr;
+			}
+
+			body {
+				background-color: #faf8ff;
+			}
+
+			.document-canvas {
+				background-color: white;
+				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+				min-height: 29.7cm;
+			}
+
+			.grading-badge {
+				padding: 2px 8px;
+				border-radius: 2px;
+				font-weight: 600;
+				font-size: 12px;
+				border: 1px solid currentColor;
+			}
+
+			@media print {
+
+				.side-nav,
+				.top-bar-actions,
+				.footer-links {
+					display: none !important;
+				}
+
+				body {
+					background: white;
+				}
+
+				.document-canvas {
+					box-shadow: none;
+					margin: 0;
+					padding: 0;
+					width: 100%;
+				}
+			}
+		</style>
+	</head>
+
+	<body class="font-body-md text-on-surface">
+		<noscript>You need to enable JavaScript to run this app.</noscript>
+		<div id="root"></div>
+		<script src="/src/index.tsx" type="module"></script>
+	</body>
+
 </html>
